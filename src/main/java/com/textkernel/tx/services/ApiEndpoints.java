@@ -90,14 +90,14 @@ public class ApiEndpoints {
   
     String formatResume() { return _dataCenter.Url + "/formatter/resume/template"; }
 
-    String matchV2CandidatesAddDocument(String documentId) { return _dataCenter.Url + "/matchv2/candidates/" + documentId; }
+    String matchV2CandidatesAddDocument(String documentId) { return _dataCenter.Url + "/matchv2/candidates/" + sanitize(documentId); }
     String matchV2CandidatesDeleteDocuments(List<String> documentIds, String env) { 
         return String.format("%s/matchv2/candidates?ids=%s&SearchAndMatchEnvironment=%s", _dataCenter.Url, String.join(",", documentIds), env);
     }
     String matchV2CandidatesSearch() { return _dataCenter.Url + "/matchv2/candidates/search"; }
     String matchV2CandidatesMatchDocument() { return _dataCenter.Url + "/matchv2/candidates/match"; }
     String matchV2CandidatesAutocomplete() { return _dataCenter.Url + "/matchv2/candidates/autocomplete"; }
-    String matchV2JobsAddDocument(String documentId) { return _dataCenter.Url + "/matchv2/vacancies/" + documentId; }
+    String matchV2JobsAddDocument(String documentId) { return _dataCenter.Url + "/matchv2/vacancies/" + sanitize(documentId); }
     String matchV2JobsDeleteDocuments(List<String> documentIds, String env) { 
         return String.format("%s/matchv2/vacancies?ids=%s&SearchAndMatchEnvironment=%s", _dataCenter.Url, String.join(",", documentIds), env);
     }
